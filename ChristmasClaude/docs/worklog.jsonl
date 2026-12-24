@@ -1,0 +1,11 @@
+{"event":"start","at":"2026-12-24 14:14:14","epoch":1798092854}
+{"event":"lookdev","take":"r01","note":"第一次出图","mobile":false,"shots":6,"errors":1,"seconds":6,"at":"2026-12-24 14:46:41"}
+{"event":"lookdev","take":"r01","note":"第一次出图","mobile":false,"shots":6,"errors":0,"seconds":6,"at":"2026-12-24 14:47:13"}
+{"event":"lookdev","take":"r02","note":"极光改帘幕；环境图只给反射；木屋露雪、室内偏红、灯牌、帽子、雪花黑点","mobile":false,"shots":8,"errors":0,"seconds":3,"at":"2026-12-24 14:48:31"}
+{"event":"lookdev","take":"r03","note":"极光改为方位角-仰角帘幕；光晕收紧、光池加边界、夜色转蓝；远山改脊线","mobile":false,"shots":6,"errors":0,"seconds":3,"at":"2026-12-24 14:49:20"}
+{"event":"lookdev","take":"r04","note":"教堂正门、背光墙补反弹、远山补雪","mobile":false,"shots":8,"errors":0,"seconds":3,"at":"2026-12-24 14:49:46"}
+{"event":"lookdev","take":"r04m","note":"手机竖屏首拍","mobile":true,"shots":4,"errors":0,"seconds":2,"at":"2026-12-24 14:49:49"}
+{"event":"glow","street":{"black":0,"white":0.18,"groundOff":65.8,"groundOn":99.9},"tree":{"black":0,"white":0.03,"groundOff":99.1,"groundOn":111.4},"treeDark":{"black":0,"white":0.04,"groundOff":51.6,"groundOn":65.9},"at":"2026-12-24 14:51:56"}
+{"event":"fps","walk":{"fps":120,"p95ms":9.8},"tree":{"fps":120,"p95ms":10},"hearth":{"fps":120,"p95ms":10.2},"canvas":[1440,900],"visible":"visible","at":"2026-12-24 14:52:37"}
+{"event":"lookdev","take":"final","note":"终检全机位","mobile":false,"shots":16,"errors":0,"seconds":3,"at":"2026-12-24 14:53:52"}
+{"event":"lookdev","take":"final-m","note":"终检手机竖屏","mobile":true,"shots":6,"errors":0,"seconds":4,"at":"2026-12-24 14:53:53"}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+captures/
+.DS_Store
+*.log
+*.zip
+local-assets/
+.env*

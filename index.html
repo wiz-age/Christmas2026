@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071326" />
+  <title>今年平安夜，三家最强 AI 各建了一座 3D 极光圣诞小镇</title>
+  <style>
+    :root {
+      --bg1: #061022;
+      --bg2: #0d213d;
+      --card: rgba(14, 30, 56, 0.78);
+      --border: rgba(244, 207, 122, 0.28);
+      --gold: #f5d27e;
+      --text: #eef4ff;
+      --muted: #a6bddb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(56, 212, 168, 0.22), transparent 65%),
+        radial-gradient(circle at 85% 20%, rgba(255, 178, 92, 0.14), transparent 40%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+      padding: 36px 20px 56px;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(245, 210, 126, 0.08);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 4vw, 38px);
+      line-height: 1.3;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .customizer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
+      backdrop-filter: blur(10px);
+    }
+    .customizer-title {
+      font-size: 13px;
+      color: var(--gold);
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 2fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .inputs { grid-template-columns: 1fr; }
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(180, 210, 255, 0.24);
+      background: rgba(6, 16, 34, 0.65);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 210, 126, 0.65);
+    }
+    .tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tag-gpt { background: rgba(235, 108, 98, 0.18); color: #ffaaa3; border: 1px solid rgba(235, 108, 98, 0.4); }
+    .tag-claude { background: rgba(107, 209, 245, 0.18); color: #9de6ff; border: 1px solid rgba(107, 209, 245, 0.4); }
+    .tag-gemini { background: rgba(97, 242, 179, 0.18); color: #9cfbd0; border: 1px solid rgba(97, 242, 179, 0.4); }
+    .card h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+    .desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--muted);
+      flex: 1;
+    }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #091529;
+      background: linear-gradient(135deg, #f7d98a, #e5a94e);
+      margin-top: 6px;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="eyebrow">✦ 2026 平安夜 · Three.js 3D 圣诞小镇同题横评 ✦</span>
+      <h1>今年平安夜，我让三家最强 AI 各建了一座能踩雪的 3D 极光小镇</h1>
+      <p>同一道命题、同一串祝福参数，点击下方任意一座小镇即可走进雪夜踩雪、听壁炉与铃铛声，并生成专属 3D 圣诞贺卡。</p>
+    </header>
+
+    <section class="customizer">
+      <p class="customizer-title">✨ 定制你的专属祝福参数（修改后自动同步到下方三座小镇链接）</p>
+      <div class="inputs">
+        <label>收件人（to）<input id="in-to" maxlength="14" value="小林" /></label>
+        <label>署名（from）<input id="in-from" maxlength="14" value="老金" /></label>
+        <label>祝福语（msg）<input id="in-msg" maxlength="40" value="圣诞快乐，愿今年所有代码一次过" /></label>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <span class="tag tag-gpt">1 号 · ChatGPT 6.3 Astra</span>
+        <h2>《雪夜来信 Snowfall Post》</h2>
+        <div class="meta">21.3 分钟 · 780 探针球谐烘焙 · 手写 RGBA16F 后处理</div>
+        <p class="desc">罗瓦涅米圣诞老人村广场构图，钟楼、红邮筒、毛笔书法木牌与红蓝航空信笺弹窗，拥有柔和的独立动画胶片质感。</p>
+        <a id="link-gpt" class="btn" href="./gpt/">走进 Astra 的雪夜广场 →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag tag-claude">2 号 · Claude Opus 5.6</span>
+        <h2>《雪夜小镇 SnowTown》</h2>
+        <div class="meta">48 分钟 · 69 灯零实时光源烘焙 · 含豆豆动捕彩蛋</div>
+        <p class="desc">纵深雪街与可推门进入的室内木屋壁炉，支持敲钟点亮圣诞树仪式，还能在树下偶遇举着礼盒的动捕小机器人「豆豆」。</p>
+        <a id="link-claude" class="btn" href="./claude/">走进 Opus 的雪夜小镇 →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag tag-gemini">3 号 · Gemini Carbon</span>
+        <h2>《极光雪夜 · 圣诞木屋》</h2>
+        <div class="meta">182 KB 零外部素材 · 72.7 万面 · 双实体贺卡 + 二维码海报</div>
+        <p class="desc">纯代码现算 PBR 法线与 2048px 防滑齿纹靴印，上千簇松针、11 层透视圆木屋与火塘圆桌贺卡，支持一键生成带二维码圣诞明信片。</p>
+        <a id="link-gemini" class="btn" href="./gemini/">走进 Gemini Carbon 的木屋庭院 →</a>
+      </article>
+    </section>
+
+    <footer>纯前端静态部署 · 祝福文字仅保存在网址参数中 · 祝你平安夜温暖，圣诞快乐 🎄</footer>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const toEl = document.getElementById('in-to');
+    const fromEl = document.getElementById('in-from');
+    const msgEl = document.getElementById('in-msg');
+    if (params.get('to')) toEl.value = params.get('to');
+    if (params.get('from')) fromEl.value = params.get('from');
+    if (params.get('msg')) msgEl.value = params.get('msg');
+
+    function syncLinks() {
+      const q = new URLSearchParams({
+        to: toEl.value.trim() || '朋友',
+        from: fromEl.value.trim() || '老金',
+        msg: msgEl.value.trim() || '圣诞快乐，愿今年所有代码一次过'
+      }).toString();
+      document.getElementById('link-gpt').href = './gpt/?' + q;
+      document.getElementById('link-claude').href = './claude/?' + q;
+      document.getElementById('link-gemini').href = './gemini/?' + q;
+    }
+    [toEl, fromEl, msgEl].forEach(el => el.addEventListener('input', syncLinks));
+    syncLinks();
+  </script>
+</body>
+</html>

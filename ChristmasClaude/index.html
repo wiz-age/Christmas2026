@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#060b16">
+  <meta name="description" content="一个能走进去的圣诞雪夜小镇。踩雪、听壁炉、点亮圣诞树，把祝福挂上灯牌寄给朋友。">
+  <meta property="og:title" content="雪夜小镇 · 一张能走进去的圣诞贺卡">
+  <meta property="og:description" content="踩雪、听壁炉、点亮圣诞树，把祝福挂上灯牌寄给朋友。">
+  <title>雪夜小镇 · 一张能走进去的圣诞贺卡</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎄</text></svg>">
+</head>
+<body>
+  <canvas id="scene" tabindex="0" aria-label="圣诞雪夜小镇，可用 WASD 或触屏摇杆行走"></canvas>
+
+  <div id="hud" inert>
+    <nav id="views" aria-label="快速前往"></nav>
+    <div id="tools">
+      <button id="sound" type="button" aria-pressed="false">声音</button>
+      <button id="photo" type="button">拍照</button>
+    </div>
+    <p id="hint" role="status"></p>
+    <button id="light" class="primary" type="button" hidden>点亮圣诞树</button>
+    <button id="write" class="primary" type="button" hidden>写一张寄给朋友</button>
+  </div>
+  <div id="stick" hidden><i></i></div>
+
+  <section id="boot">
+    <div>
+      <p id="boot-to" hidden></p>
+      <h1 id="boot-title">雪夜小镇</h1>
+      <p id="boot-text">一个能走进去的圣诞夜</p>
+      <button id="enter" class="primary" type="button" disabled>正在下雪…</button>
+      <small id="boot-note">有踩雪声和柴火声，戴上耳机更好</small>
+    </div>
+  </section>
+
+  <dialog id="compose" aria-labelledby="compose-title">
+    <form method="dialog">
+      <h2 id="compose-title">写一张贺卡</h2>
+      <label>写给谁<input id="f-to" name="to" maxlength="14" placeholder="小雨" autocomplete="off"></label>
+      <label>祝福语<textarea id="f-msg" name="msg" maxlength="60" rows="3" placeholder="愿你今夜有雪可踩，有火可烤，有人可想。"></textarea></label>
+      <label>落款<input id="f-from" name="from" maxlength="14" placeholder="老金" value="老金" autocomplete="off"></label>
+      <p class="fine">文字只写在链接里，拿到链接的人都能看到，别写隐私。</p>
+      <div class="row">
+        <button id="copy" class="primary" type="button">复制贺卡链接</button>
+        <button id="poster" type="button">生成贺卡图</button>
+      </div>
+      <button class="close" value="close" aria-label="关闭">✕</button>
+    </form>
+  </dialog>
+
+  <dialog id="result" aria-labelledby="result-title">
+    <form method="dialog">
+      <h2 id="result-title">贺卡图</h2>
+      <img id="result-image" alt="带二维码的圣诞贺卡图">
+      <p id="result-text"></p>
+      <a id="download" class="primary" download="雪夜小镇贺卡.jpg">保存图片</a>
+      <button class="close" value="close" aria-label="关闭">✕</button>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

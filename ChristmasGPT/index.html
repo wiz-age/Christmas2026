@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1b34">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="到极光下的圣诞小镇走一走。在雪里留下脚印，把想说的话挂到树下。">
+    <link rel="icon" href="./snow.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./src/style.css">
+    <title>雪夜来信 · Snowfall Post</title>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="sound-off" viewBox="0 0 24 24"><path d="M11.6 4.6 6.7 9H3v6h3.7l4.9 4.4zM16.6 9.8l4.5 4.5m0-4.5-4.5 4.5"/></symbol>
+        <symbol id="sound-on" viewBox="0 0 24 24"><path d="M11.6 4.6 6.7 9H3v6h3.7l4.9 4.4zM15.6 8.8a4.7 4.7 0 0 1 0 6.4M18.4 5.8a8.5 8.5 0 0 1 0 12.4"/></symbol>
+        <symbol id="camera" viewBox="0 0 24 24"><path d="M9.4 4h5.2l2 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.4z"/><circle cx="12" cy="13" r="3.75"/><path d="M18.9 10h.1"/></symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+        <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M9 20v-5H4m16 0h-5v5"/></symbol>
+        <symbol id="question" viewBox="0 0 24 24"><path d="M8.1 8a4 4 0 1 1 6.6 3c-1.4 1.2-2.7 1.3-2.7 4M12 19.4v.02" stroke-width="2.15"/></symbol>
+        <symbol id="pin" viewBox="0 0 24 24"><path d="M19.6 10.2C19.6 15 12 21 12 21s-7.6-6-7.6-10.8a7.6 7.6 0 1 1 15.2 0Z"/><circle cx="12" cy="10.2" r="2.5"/></symbol>
+        <symbol id="prev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+        <symbol id="next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+        <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.8" width="20" height="14.4" rx="2.05"/><path d="m2.5 6.1 8 6c.8.6 2.2.6 3 0l8-6m-19 12.1 6.6-6.4m12.4 6.4-6.6-6.4"/></symbol>
+        <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+        <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+        <symbol id="save" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+        <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 7h3c5 0 6 10 11 10h4l-3-3m0 6 3-3M3 17h3c2 0 3-1.5 4-3m4-5c1-1.5 2-2 3-2h4l-3-3m0 6 3-3"/></symbol>
+      </defs>
+    </svg>
+
+    <main id="world">
+      <canvas id="view" aria-label="可漫步的圣诞雪夜小镇。使用 WASD 移动，方向键环视，或按下方按钮切换地点。"></canvas>
+      <div id="still" hidden>
+        <p>当前设备已切换到静态贺卡</p>
+        <canvas width="1440" height="684" id="still-sign"></canvas>
+      </div>
+      <div id="joystick" hidden><i></i></div>
+      <div id="hud" inert>
+        <header>
+          <div class="brand">
+            <img src="./snow.svg" width="46" height="46" alt="">
+            <div><h1>雪夜来信</h1><span lang="en">Snowfall Post</span></div>
+          </div>
+          <div class="tools" role="group" aria-label="场景工具">
+            <button id="audio" class="round live" aria-label="开启声音" title="开启声音" aria-pressed="false"><svg aria-hidden="true"><use href="#sound-off"/></svg></button>
+            <button id="shoot" class="round live" aria-label="拍照保存" title="拍照保存 (P)"><svg aria-hidden="true"><use href="#camera"/></svg></button>
+            <button id="full" class="round live" aria-label="全屏" title="全屏 (F)"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+            <button id="guide" class="round live" aria-label="漫步指南" title="漫步指南"><svg aria-hidden="true"><use href="#question"/></svg></button>
+          </div>
+        </header>
+        <footer>
+          <nav class="locations live" aria-label="切换地点">
+            <button id="prev-place" aria-label="上一处"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+            <button id="place" aria-label="选择地点" aria-expanded="false" aria-controls="places"><svg aria-hidden="true"><use href="#pin"/></svg><span>圣诞广场</span></button>
+            <button id="next-place" aria-label="下一处"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            <div id="places" hidden></div>
+          </nav>
+          <button id="compose"><svg aria-hidden="true"><use href="#mail"/></svg><span>写一张贺卡</span></button>
+          <div class="hints live">
+            <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> 移动
+            <i></i><svg aria-hidden="true"><use href="#mouse"/></svg>拖动环视
+          </div>
+          <div class="touch-hints live">左侧滑动行走<span></span>右侧拖动环视</div>
+        </footer>
+      </div>
+      <button id="restore" class="round" hidden title="显示界面" aria-label="显示界面"><svg aria-hidden="true"><use href="#shrink"/></svg></button>
+      <div id="veil" aria-hidden="true"></div>
+      <div id="loading" role="status"><img src="./snow.svg" width="58" height="58" alt=""><p>正在点亮小镇</p></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+    </main>
+
+    <dialog id="paper" aria-labelledby="heading">
+      <button class="close" aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="masthead" lang="en">Snowfall Post</div>
+      <h2 id="heading" tabindex="-1"></h2>
+      <form id="editor" hidden>
+        <div class="label"><label for="to">收信人</label><span id="count-to"></span></div>
+        <input type="text" name="to" id="to" autocomplete="off" placeholder="想把这场雪送给谁？" required>
+        <div class="label"><label for="msg">祝福</label><button id="suggest" type="button"><svg aria-hidden="true"><use href="#shuffle"/></svg>换一句</button><span id="count-msg"></span></div>
+        <textarea id="msg" name="msg" rows="3" placeholder="愿今夜，有人为你留一盏灯。" required></textarea>
+        <p class="note" id="privacy">名字和祝福会写进链接，拿到链接的人都能看到。</p>
+        <button type="submit" class="primary"><svg aria-hidden="true"><use href="#mail"/></svg>生成贺卡链接</button>
+      </form>
+      <div id="sent" hidden>
+        <p class="caption" id="share-text"></p>
+        <input id="url" aria-label="专属贺卡链接" readonly>
+        <p class="note" id="local-note" hidden>这是本机预览地址。发布到公网后，朋友才能用链接打开；现在可以保存图片。</p>
+        <div class="actions">
+          <button class="primary" id="copy-link"><svg aria-hidden="true"><use href="#copy"/></svg>复制链接</button>
+          <button class="secondary save-card"><svg aria-hidden="true"><use href="#save"/></svg>保存贺卡</button>
+        </div>
+        <button id="native" hidden class="link">系统分享</button>
+        <button id="edit" class="link">修改内容</button><button class="link close">去树下看看</button>
+      </div>
+      <div id="letter" hidden>
+        <p id="letter-text"></p>
+        <div class="signature">Merry Christmas · 老金</div>
+        <div class="actions">
+          <button class="primary" id="reply">我也写一张</button>
+          <button class="secondary save-card"><svg aria-hidden="true"><use href="#save"/></svg>保存贺卡</button>
+        </div>
+      </div>
+      <div id="guide-text" hidden>
+        <p class="desktop">按 WASD 行走，拖动鼠标或按方向键环视。双击锁定鼠标，按 Esc 释放。</p>
+        <p class="touch">在画面左侧按住滑动行走，右侧拖动环视。轻点下方地点名，可以直接去树下或壁炉旁。</p>
+        <p>点亮声音，踩着雪走近壁炉。轻触圣诞树听铃响，点树下的灯牌读信，点红邮筒写信。</p>
+        <p class="desktop">按 P 保存无界面照片，H 隐藏或显示界面。</p>
+        <button class="secondary" id="hide">隐藏界面</button>
+        <button class="primary close">继续漫步</button>
+      </div>
+      <div id="save-image" hidden>
+        <p class="caption">长按图片保存或分享</p>
+        <img id="preview-image" alt="可保存的雪夜照片">
+        <a class="secondary" id="save-link">下载图片</a>
+      </div>
+      <p role="status" id="feedback" aria-live="polite"></p>
+    </dialog>
+    <noscript>请开启 JavaScript，来小镇看雪。</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
