@@ -27,7 +27,7 @@ function download(blob, filename) {
   imageLink = link.href = URL.createObjectURL(blob)
   link.download = filename
   $('preview-image').src = link.href
-  if (coarse) openModal('save-image', '保存图片')
+  if (coarse) openModal('save-image', '保存圖片')
   else link.click()
 }
 
@@ -41,7 +41,7 @@ async function savePhoto() {
     picture.height = view.height
     picture.getContext('2d').drawImage($('still-sign'), (view.width - $('still-sign').width) / 2, (view.height - $('still-sign').height) / 2)
   }
-  download(await new Promise(r => picture.toBlob(r, 'image/png')), '雪夜来信.png')
+  download(await new Promise(r => picture.toBlob(r, 'image/png')), '雪夜來信.png')
 }
 
 function placeTo(index) {
@@ -75,24 +75,24 @@ document.addEventListener('click', e => {
 
 $('audio').addEventListener('click', async () => {
   if (!scene) {
-    toast('暂时不能播放声音')
+    toast('暫時不能播放聲音')
     return
   }
   try {
     const on = await scene.audio()
     $('audio').setAttribute('aria-pressed', String(on))
-    $('audio').setAttribute('aria-label', on ? '关闭声音' : '开启声音')
-    $('audio').title = on ? '关闭声音' : '开启声音'
+    $('audio').setAttribute('aria-label', on ? '關閉聲音' : '開啟聲音')
+    $('audio').title = on ? '關閉聲音' : '開啟聲音'
     $('audio').firstElementChild.firstElementChild.setAttribute('href', on ? '#sound-on' : '#sound-off')
-    toast(on ? '走近壁炉，火会更响' : '已静音')
-  } catch { toast('声音没开成，稍后再点一下') }
+    toast(on ? '走近壁爐，火會更響' : '已靜音')
+  } catch { toast('聲音沒開成，稍後再點一下') }
 })
 $('shoot').addEventListener('click', savePhoto)
 $('full').addEventListener('click', async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen()
     else await document.documentElement.requestFullscreen()
-  } catch { toast('此浏览器不支持全屏') }
+  } catch { toast('此瀏覽器不支持全屏') }
 })
 document.addEventListener('fullscreenchange', () => {
   $('full').firstElementChild.firstElementChild.setAttribute('href', document.fullscreenElement ? '#shrink' : '#expand')
@@ -106,7 +106,7 @@ function setHud(on) {
   if (on) $('hud').removeAttribute('inert')
   else $('hud').setAttribute('inert', '')
   $('restore').hidden = on
-  toast(on ? '' : '已隐藏界面')
+  toast(on ? '' : '已隱藏界面')
 }
 
 $('compose').addEventListener('click', () => write())
@@ -136,11 +136,11 @@ count('to')
 count('msg')
 
 const wishes = [
-  '愿今夜，有人为你留一盏灯。',
-  '圣诞快乐。明年见第一场雪。',
-  '把平安夜藏进这棵树里，等你来拆。',
-  '雪下得再大，也想和你走过这个广场。',
-  '愿你路过的每个冬天，都有灯火。'
+  '願今夜，有人為你留一盞燈。',
+  '聖誕快樂。明年見第一場雪。',
+  '把平安夜藏進這棵樹里，等你來拆。',
+  '雪下得再大，也想和你走過這個廣場。',
+  '願你路過的每個冬天，都有燈火。'
 ]
 $('suggest').addEventListener('click', () => {
   const current = $('msg').value
@@ -156,7 +156,7 @@ function write(preset) {
   $('to').dataset.cut = $('msg').dataset.cut = '0'
   paintCount('to')
   paintCount('msg')
-  openModal('editor', '写一张贺卡')
+  openModal('editor', '寫一張賀卡')
 }
 
 function openModal(id, title) {
@@ -181,14 +181,14 @@ $('editor').addEventListener('submit', e => {
   postcard = { to: $('to').value.trim() || defaultCard.to, msg: $('msg').value.trim() || defaultCard.msg }
   const href = cardURL(location.href, postcard)
   $('url').value = href
-  $('share-text').textContent = `给${postcard.to}的贺卡已经挂到雪夜小镇的树下。`
+  $('share-text').textContent = `給${postcard.to}的賀卡已經掛到雪夜小鎮的樹下。`
   $('local-note').hidden = !localOnly(href)
   $('native').hidden = !(navigator.share && !localOnly(href))
   scene?.write(postcard)
   card = postcard
   placeTo(1)
   if (scene) history.replaceState(null, '', href)
-  openModal('sent', '贺卡已写好')
+  openModal('sent', '賀卡已寫好')
 })
 
 async function copyText(text) {
@@ -212,37 +212,37 @@ async function copyText(text) {
 $('copy-link').addEventListener('click', async () => {
   const ok = await copyText($('url').value)
   $('feedback').textContent = ok
-    ? (localOnly($('url').value) ? '已复制本机地址。发布到公网后才能转给朋友。' : '链接已复制。发给对方就能打开。')
-    : '复制失败，请长按链接复制。'
+    ? (localOnly($('url').value) ? '已復制本機地址。發布到公網後才能轉給朋友。' : '鏈接已復制。發給對方就能打開。')
+    : '復制失敗，請長按鏈接復制。'
 })
 $('url').addEventListener('focus', e => e.target.select())
 
 $('native').addEventListener('click', async () => {
   try {
     await navigator.share({
-      title: `给${postcard.to}的雪夜来信`,
+      title: `給${postcard.to}的雪夜來信`,
       text: postcard.msg,
       url: cardURL(location.href, postcard)
     })
   } catch (err) {
-    if (err.name !== 'AbortError') $('feedback').textContent = '系统分享没成功，可以用复制链接。'
+    if (err.name !== 'AbortError') $('feedback').textContent = '系統分享沒成功，可以用復制鏈接。'
   }
 })
 
 async function saveCard() {
   if (!postcard) return
   if (!scene) {
-    $('feedback').textContent = '场景未就绪，稍后再试。'
+    $('feedback').textContent = '場景未就緒，稍後再試。'
     return
   }
-  $('feedback').textContent = '正在绘制贺卡…'
+  $('feedback').textContent = '正在繪制賀卡…'
   try {
     const { poster } = await import('./poster.js')
     const art = await poster(scene.photo(true), postcard, cardURL(location.href, postcard))
-    download(await new Promise(r => art.toBlob(r, 'image/png')), `给${postcard.to}的贺卡.png`)
-    $('feedback').textContent = coarse ? '贺卡已画好。若未自动保存，请长按图片。' : '贺卡已保存。'
+    download(await new Promise(r => art.toBlob(r, 'image/png')), `給${postcard.to}的賀卡.png`)
+    $('feedback').textContent = coarse ? '賀卡已畫好。若未自動保存，請長按圖片。' : '賀卡已保存。'
   } catch {
-    $('feedback').textContent = '贺卡绘制失败，请再试一次。'
+    $('feedback').textContent = '賀卡繪制失敗，請再試一次。'
   }
 }
 document.querySelectorAll('.save-card').forEach(el => el.addEventListener('click', saveCard))
@@ -253,7 +253,7 @@ function letter() {
     return
   }
   $('letter-text').textContent = card.msg
-  openModal('letter', `给 ${card.to}`)
+  openModal('letter', `給 ${card.to}`)
 }
 
 function onTap(id) {
@@ -262,8 +262,8 @@ function onTap(id) {
   else if (id === 'card') letter()
   else if (id === 'tree') {
     scene.ring()
-    toast('铃响了。树下有一封信。')
-  } else if (id === 'fire') toast('壁炉还暖着。开声音能听见柴火。')
+    toast('鈴響了。樹下有一封信。')
+  } else if (id === 'fire') toast('壁爐還暖著。開聲音能聽見柴火。')
 }
 
 window.addEventListener('keydown', e => {
@@ -297,9 +297,9 @@ async function boot() {
     document.body.dataset.ready = 'true'
     $('hud').removeAttribute('inert')
     $('loading').hidden = true
-    if (unreadable) toast('链接里的名字读不出来，先看小镇。')
+    if (unreadable) toast('鏈接里的名字讀不出來，先看小鎮。')
     if (card) {
-      toast(`给 ${card.to} 的信就在树下`)
+      toast(`給 ${card.to} 的信就在樹下`)
       if (!params.has('review')) setTimeout(letter, 700)
     }
   } catch (err) {
@@ -311,8 +311,8 @@ async function boot() {
     $('hud').removeAttribute('inert')
     document.body.dataset.ready = 'true'
     $('still').querySelector('p').textContent = String(err.message).includes('WebGL')
-      ? '这台设备不支持三维画面，改用静态贺卡'
-      : '三维场景加载失败，改用静态贺卡'
+      ? '這台設備不支持三維畫面，改用靜態賀卡'
+      : '三維場景加載失敗，改用靜態賀卡'
     if (card) setTimeout(letter, 400)
   } finally {
     $('loading').hidden = true
