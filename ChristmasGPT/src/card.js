@@ -1,5 +1,5 @@
 export const limits = { to: 12, msg: 36 }
-export const defaultCard = { to: '亲爱的朋友', msg: '愿今夜，有人为你留一盏灯。' }
+export const defaultCard = { to: '親愛的朋友', msg: '願今夜，有人為你留一盞燈。' }
 
 const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh', { granularity: 'grapheme' }) : null
 export function glyphs(text) {
