@@ -66,7 +66,7 @@ export function hud({ card, mobile, walk, sound, light, snapshot, repaint, state
     $('compose').close()
     $('result').showModal()
   }
-  const save = mobile ? '長按圖片保存到相冊，再發給朋友。' : '點下麵的按鈕保存。'
+  const save = mobile ? '長按圖片保存到相冊，再發給朋友。' : '點下面的按鈕保存。'
   $('photo').addEventListener('click', () => {
     const c = $('scene')
     show(snapshot(c.width, c.height), '雪夜小鎮', save, '雪夜小鎮.jpg')
