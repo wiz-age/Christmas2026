@@ -2,7 +2,7 @@ import * as T from 'three'
 import { SIGN, ground } from './layout.js'
 import { wrap } from './card.js'
 
-// 收信人名字可能是任何汉字，不能指望子集字体，直接用系统中文字体栈。
+// 收信人名字可能是任何漢字，不能指望子集字體，直接用系統中文字體棧。
 const SANS = '"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif'
 const SERIF = '"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif'
 
@@ -13,7 +13,7 @@ function surface(w, h) {
   texture.anisotropy = 8
   return { canvas, texture, g: canvas.getContext('2d') }
 }
-// 在给定的框里找到最大的可用字号，最多 rows 行。
+// 在給定的框里找到最大的可用字號，最多 rows 行。
 function fit(g, text, width, height, rows, max, min, font) {
   for (let size = max; size >= min; size -= 2) {
     g.font = font(size)
@@ -58,7 +58,7 @@ export function lightSign() {
     }
     g.textAlign = 'center'
     g.textBaseline = 'middle'
-    const head = card.to ? `致 ${card.to}` : '圣诞快乐'
+    const head = card.to ? `致 ${card.to}` : '聖誕快樂'
     const title = fit(g, head, W - 260, 190, 1, 150, 60, s => `600 ${s}px ${SANS}`)
     neon(title.lines[0], W / 2, 168, '#ff9a2e', 26)
     const sender = card.from || '老金'
@@ -93,7 +93,7 @@ export function paperCard() {
     g.fillStyle = '#7d1f18'
     g.textBaseline = 'middle'
     g.textAlign = 'left'
-    const head = fit(g, card.to ? `亲爱的${card.to}：` : '亲爱的朋友：', W - 260, 120, 1, 84, 44, s => `700 ${s}px ${SERIF}`)
+    const head = fit(g, card.to ? `親愛的${card.to}：` : '親愛的朋友：', W - 260, 120, 1, 84, 44, s => `700 ${s}px ${SERIF}`)
     g.fillText(head.lines[0], 128, 176)
     g.fillStyle = '#3a2317'
     g.textAlign = 'center'
@@ -104,7 +104,7 @@ export function paperCard() {
     g.font = `600 56px ${SERIF}`
     g.fillText(card.from ? `${card.from}` : '老金', W - 128, H - 178)
     g.font = `400 38px ${SERIF}`
-    g.fillText('2026 · 圣诞夜', W - 128, H - 116)
+    g.fillText('2026 · 聖誕夜', W - 128, H - 116)
     texture.needsUpdate = true
   }
   return { mesh, draw, canvas, update: fire => material.color.setRGB(.5 + .16 * fire, .36 + .11 * fire, .23 + .06 * fire) }
