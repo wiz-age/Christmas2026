@@ -27,7 +27,7 @@ export async function poster(shot, card, href) {
   }
   ctx.fillStyle = '#a6252b'
   ctx.font = '600 52px Post, "Songti SC", serif'
-  ctx.fillText(`给 ${card.to}`, 72,1277, 906)
+  ctx.fillText(`給 ${card.to}`, 72,1277, 906)
   ctx.fillStyle = '#362934'
   ctx.font = '57px Brush, "Kaiti SC", STKaiti, serif'
   lines(card.msg, 12).forEach((text, i) => ctx.fillText(text,74,1375+i*77,925))
@@ -54,7 +54,7 @@ export async function poster(shot, card, href) {
     }
     ctx.textAlign = 'center'
     ctx.font = '600 27px Post,serif'
-    ctx.fillText('雪夜来信',0,1)
+    ctx.fillText('雪夜來信',0,1)
     ctx.font = '19px Georgia,serif'
     ctx.fillText('25 DEC',0,31)
     ctx.restore()
