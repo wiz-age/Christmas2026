@@ -37,8 +37,8 @@ export interface BootOptions {
 }
 
 export const DEFAULT_GREETING: GreetingData = {
-  to: '远方的朋友',
-  msg: '愿极光落进你的窗前\n圣诞快乐，岁岁平安',
+  to: '遠方的朋友',
+  msg: '願極光落進你的窗前\n聖誕快樂，歲歲平安',
   from: '老金',
 };
 
@@ -52,35 +52,35 @@ export const CAMERA_PRESETS: CameraPreset[] = [
   },
   {
     id: 'tree',
-    label: '圣诞灯牌',
+    label: '聖誕燈牌',
     position: [2.75, 2.15, 5.75],
     target: [0.9, 2.75, -0.75],
     fov: 52,
   },
   {
     id: 'fireplace',
-    label: '暖光壁炉',
+    label: '暖光壁爐',
     position: [3.35, 1.74, 3.85],
     target: [5.65, 1.32, -0.75],
     fov: 52,
   },
   {
     id: 'card',
-    label: '壁炉贺卡',
+    label: '壁爐賀卡',
     position: [5.92, 1.42, 2.52],
     target: [6.75, 1.06, 1.45],
     fov: 40,
   },
   {
     id: 'footprints',
-    label: '踩雪脚印',
+    label: '踩雪腳印',
     position: [-1.1, 1.34, 6.95],
     target: [0.25, 0.08, 1.85],
     fov: 48,
   },
   {
     id: 'aurora',
-    label: '仰望极光',
+    label: '仰望極光',
     position: [-0.4, 1.65, 7.2],
     target: [-0.6, 8.2, -16.0],
     fov: 58,
