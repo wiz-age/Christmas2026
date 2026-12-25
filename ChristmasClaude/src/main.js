@@ -73,7 +73,7 @@ async function main() {
   scene.add(hemi)
   renderer.shadowMap.needsUpdate = true
 
-  // 在广场上抓一张 HDR 环境，玻璃球和豆豆的面罩反射的就是这座镇子本身。
+  // 在廣場上抓一張 HDR 環境，玻璃球和豆豆的面罩反射的就是這座鎮子本身。
   heaven.update(12, true)
   prints.update(0, 9)
   tree.update(0, 1)
@@ -82,7 +82,7 @@ async function main() {
   flakes.mesh.visible = smoke.mesh.visible = false
   const pmrem = new T.PMREMGenerator(renderer)
   const env = pmrem.fromScene(scene, 0, .1, 600, { size: 256, position: new T.Vector3(1.6, 2, 9.4) }).texture
-  // 只给金属、玻璃和清漆用。整张环境图是暖的，拿来当环境光会把月下的雪染黄。
+  // 只給金屬、玻璃和清漆用。整張環境圖是暖的，拿來當環境光會把月下的雪染黃。
   scene.traverse(o => {
     const s = o.material
     if (s?.isMeshStandardMaterial && (s.metalness > .5 || s.clearcoat > 0 || s.roughness < .2)) s.envMap = env
@@ -117,7 +117,7 @@ async function main() {
     camera.updateProjectionMatrix()
   }
   addEventListener('resize', resize)
-  // 长窗口、宽死区的自适应分辨率，机子跟不上时先降像素、不掉帧。
+  // 長視窗、寬死區的自適應解析度，機子跟不上時先降像素、不掉幀。
   function adapt(dt) {
     if (!dt || review || time < 1.5) return
     sampleTime += dt
@@ -159,7 +159,7 @@ async function main() {
     draw()
   }
 
-  // 竖版贺卡图：临时换一个机位和画幅离屏拍一张，再还原。
+  // 豎版賀卡圖：臨時換一個機位和畫幅離屏拍一張，再還原。
   function snapshot(width, height, pose) {
     const keep = { p: camera.position.clone(), r: camera.rotation.clone(), fov: camera.fov, aspect: camera.aspect, level, inside }
     renderer.setSize(width, height, false)
@@ -236,7 +236,7 @@ canvas.addEventListener('webglcontextrestored', () => location.reload())
 main().catch(error => {
   console.error(error)
   document.body.dataset.ready = 'error'
-  $('enter').textContent = '没能打开小镇'
-  $('boot-note').textContent = '需要支持 WebGL 2 的浏览器。请在系统浏览器里打开，或换台手机再试。'
+  $('enter').textContent = '沒能打開小鎮'
+  $('boot-note').textContent = '需要支持 WebGL 2 的瀏覽器。請在系統瀏覽器里打開，或換台手機再試。'
 })
 export { viewpoints }
