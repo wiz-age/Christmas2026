@@ -1,5 +1,5 @@
-// 空间契约：1 单位 = 1 米，+Y 向上，圣诞树在原点，玩家从 +Z 沿雪街走向 -Z。
-// 建模、碰撞、烘光、脚步共用这一份数据，改布局只改这里。
+// 空間契約：1 單位 = 1 米，+Y 向上，聖誕樹在原點，玩家從 +Z 沿雪街走向 -Z。
+// 建模、碰撞、烘光、腳步共用這一份數據，改佈局只改這里。
 const { sin, cos, exp, hypot, min, max, abs } = Math
 const clamp = (v, a, b) => min(b, max(a, v))
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
@@ -10,7 +10,7 @@ export const TREE = { x: 0, z: 0, r: 3.1, h: 11.5 }
 export const SIGN = { x: 0, z: 5.1, w: 3.7, h: 1.58, y: 1.36 }
 export const DOUDOU = { x: 3.35, z: 5.9, yaw: -.22, scale: 1.45 }
 
-// rot 是房子正面（局部 +Z）绕 Y 轴的朝向；h 为墙高，rise 为屋脊抬升。
+// rot 是房子正面（局部 +Z）繞 Y 軸的朝向；h 為牆高，rise 為屋脊抬升。
 export const houses = [
   { id: 'cabin', x: -12.6, z: 1.2, w: 6.4, d: 7.4, h: 2.75, rise: 2.5, rot: Math.PI / 2, tint: 0x6b4028, open: true },
   { id: 'red', x: -9.6, z: 17.6, w: 5.6, d: 7, h: 3.7, rise: 3, rot: Math.PI / 2 - .12, tint: 0x7d2a20 },
@@ -32,7 +32,7 @@ const wave = (x, z) => .11 * sin(x * .31 + 1.3) * cos(z * .27) + .06 * sin(x * .
 
 export function ground(x, z) {
   const r = hypot(x, z)
-  // 街道和广场被踩实，比两侧新雪低一截。
+  // 街道和廣場被踩實，比兩側新雪低一截。
   const street = (1 - smooth(1.9, 3.6, abs(x))) * smooth(-27, -24, z)
   const plaza = 1 - smooth(8.2, 11.4, r)
   const packed = max(street, plaza)
@@ -51,7 +51,7 @@ export function toLocal(b, x, z) {
   return [dx * c - dz * s, dx * s + dz * c]
 }
 
-// 局部坐标：side 0 正面 +Z、1 右 +X、2 背面、3 左。模型和烘光都读这一张表。
+// 局部坐標：side 0 正面 +Z、1 右 +X、2 背面、3 左。模型和烘光都讀這一張表。
 export function openings(b) {
   const list = []
   const add = (side, u, y, w, h, door = false) => list.push({ side, u, y, w, h, door })
@@ -80,7 +80,7 @@ export function openingWorld(b, o) {
   return { x, z, y: ground(b.x, b.z) + o.y, nx: ax - x, nz: az - z, w: o.w, h: o.h, door: o.door }
 }
 
-// 固定种子，保证每次打开、每次复拍都是同一片林子。
+// 固定種子，保證每次打開、每次復拍都是同一片林子。
 export function random(seed) {
   let s = seed >>> 0
   return () => {
@@ -120,7 +120,7 @@ export function canStand(x, z) {
     const ox = b.w / 2 + WALL, oz = b.d / 2 + WALL
     if (abs(lx) > ox || abs(lz) > oz) continue
     if (!b.open) return false
-    // 小木屋能进：正面门洞留 1.25 米，里面避开壁炉和扶手椅。
+    // 小木屋能進：正面門洞留 1.25 米，裡面避開壁爐和扶手椅。
     const inside = abs(lx) < b.w / 2 - .42 && lz < b.d / 2 - .4 && lz > -b.d / 2 + 1.45
     const door = abs(lx) < .42 && lz > b.d / 2 - .8
     if (!inside && !door) return false
@@ -132,7 +132,7 @@ export function indoors(x, z) {
   const [lx, lz] = toLocal(cabin, x, z)
   return abs(lx) < cabin.w / 2 && abs(lz) < cabin.d / 2
 }
-// 室内踩木地板，比外面的雪高 12 厘米。
+// 室內踩木地板，比外面的雪高 12 釐米。
 export function floor(x, z) {
   const [lx, lz] = toLocal(cabin, x, z)
   const inside = (1 - smooth(cabin.w / 2, cabin.w / 2 + .1, abs(lx))) * (1 - smooth(cabin.d / 2 - .05, cabin.d / 2 + .55, abs(lz)))
@@ -142,7 +142,7 @@ export function floor(x, z) {
 const [hearthX, hearthZ] = toWorld(cabin, 0, .7)
 export const viewpoints = [
   { name: '雪街', x: 0, z: 26.5, yaw: 0, pitch: .075 },
-  { name: '圣诞树', x: -.7, z: 12.2, yaw: -.06, pitch: .17 },
+  { name: '聖誕樹', x: -.7, z: 12.2, yaw: -.06, pitch: .17 },
   { name: '豆豆', x: 3.7, z: 9.3, yaw: .1, pitch: -.12 },
-  { name: '壁炉', x: hearthX, z: hearthZ, yaw: Math.PI / 2, pitch: -.03 },
+  { name: '壁爐', x: hearthX, z: hearthZ, yaw: Math.PI / 2, pitch: -.03 },
 ]
