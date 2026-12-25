@@ -5,8 +5,8 @@ import { lines } from './card.js'
 
 export function loadLettering() {
   return Promise.all([
-    document.fonts.load('600 30px Post', '雪夜来信'),
-    document.fonts.load('80px Brush', '圣诞快乐'),
+    document.fonts.load('600 30px Post', '雪夜來信'),
+    document.fonts.load('80px Brush', '聖誕快樂'),
     document.fonts.load('120px Pinyon', 'Merry Christmas')
   ])
 }
@@ -58,7 +58,7 @@ export function paintSign(ctx, card) {
     const message = lines(card.msg, 12)
     const nameY = message.length === 3 ? 149 : 188
     ctx.font = '118px Brush, "Kaiti SC", STKaiti, Post, serif'
-    ctx.fillText(`给 ${card.to}`, mid, nameY, w - 357)
+    ctx.fillText(`給 ${card.to}`, mid, nameY, w - 357)
     ctx.strokeStyle = '#daa052'
     ctx.lineWidth = 3.1
     ctx.beginPath()
@@ -83,7 +83,7 @@ export function paintSign(ctx, card) {
     ctx.fillText('Merry Christmas', mid-21, 286, w-196)
     ctx.font = '600 83px Post, serif'
     ctx.fillStyle = '#ffdf99'
-    ctx.fillText('圣  诞  快  乐', mid, 505)
+    ctx.fillText('聖  誕  快  樂', mid, 505)
     for (const k of [-1, 1]) {
       star(ctx, mid+k*318, 505, 25)
       ctx.fillRect(mid+k*382-(k < 0 ? 118 : 0),503,118,3)
