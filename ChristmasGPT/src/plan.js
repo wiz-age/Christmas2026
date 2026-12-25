@@ -50,10 +50,10 @@ export function ground(x, z) {
 }
 
 export const spots = [
-  { name: '圣诞广场', x: 0, z: 12.2, yaw: 0, pitch: 0.145 },
-  { name: '星光树下', x: 0, z: 5.2, yaw: 0, pitch: -0.145 },
-  { name: '壁炉小径', x: 3.47, z: -3.94, yaw: 0.81, pitch: -0.07 },
-  { name: '极光林间', x: -2.58, z: -7.18, yaw: 2.94, pitch: 0.37 }
+  { name: '聖誕廣場', x: 0, z: 12.2, yaw: 0, pitch: 0.145 },
+  { name: '星光樹下', x: 0, z: 5.2, yaw: 0, pitch: -0.145 },
+  { name: '壁爐小徑', x: 3.47, z: -3.94, yaw: 0.81, pitch: -0.07 },
+  { name: '極光林間', x: -2.58, z: -7.18, yaw: 2.94, pitch: 0.37 }
 ]
 
 // Keep the sign inside a tall phone's narrow horizontal field of view.
